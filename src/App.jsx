@@ -63,7 +63,7 @@ export default function App() {
       const novaLista = usuarios.filter((usuario) => usuario.id !== id);
       setUsuarios(novaLista);
     } catch (error) {
-      alert("Erro ao remover usuário do servidor");
+      alert("Erro ao remover usuário do servidor: " + error.message);
     }
   }
 
