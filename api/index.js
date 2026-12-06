@@ -23,7 +23,14 @@ app.get("/usuarios", async (req, res) => {
 
 // CADASTRAR USUÁRIO
 app.post("/usuarios", async (req, res) => {
-  const { nome, email, senha } = req.body;
+  const { nome, email, senha, repetirSenha } = req.body;
+
+  if (!senha || senha !== repetirSenha) {
+    return res.status(400).json({
+      message: "As senhas não coincidem.",
+    });
+  }
+
   const { data, error } = await supabase
     .from("usuarios")
     .insert([{ nome, email, senha }])
