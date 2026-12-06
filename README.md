@@ -1,4 +1,4 @@
-![Cadastro de Usuários](imagem/cadastro.png)
+![Cadastro de Usuários](imagem/projeto-cadastro-usuarios.png)
 
 # 🚀 Cadastro de Usuários Full Stack
 
