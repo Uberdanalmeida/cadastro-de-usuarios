@@ -12,6 +12,7 @@ export default function App() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [repetirSenha, setRepetirSenha] = useState("");
   const [usuarios, setUsuarios] = useState([]);
 
   // 1. Carregar usuários apenas ao montar o componente
@@ -30,6 +31,11 @@ export default function App() {
   async function handleSubmit(event) {
     event.preventDefault();
 
+    if (senha !== repetirSenha) {
+      alert("As senhas não coincidem.");
+      return;
+    }
+
     const novoUsuario = { nome, email, senha };
 
     try {
@@ -47,6 +53,7 @@ export default function App() {
       setNome("");
       setEmail("");
       setSenha("");
+      setRepetirSenha("");
     } catch (error) {
       alert("Erro ao cadastrar usuário: " + error.message);
     }
@@ -101,6 +108,16 @@ export default function App() {
             id="senha"
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor="repetir-senha">Repetir senha:</label>
+          <input
+            type="password"
+            id="repetir-senha"
+            value={repetirSenha}
+            onChange={(e) => setRepetirSenha(e.target.value)}
             required
           />
         </div>
